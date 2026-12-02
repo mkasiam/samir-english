@@ -726,6 +726,507 @@
     .ict-hidden {
       display: none !important;
     }
+
+    /* Upgraded 4-tab layout (2x2 on narrow phones, 4 cols on >=540px) */
+    .ict-mode-tabs {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media (min-width: 540px) {
+      .ict-mode-tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .ict-tab-btn.is-game-tab {
+      color: var(--primary-dark);
+      background: var(--primary-light);
+    }
+    .ict-tab-btn.is-game-tab.is-active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .ict-mini-chip.is-game-chip {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #c7d2fe;
+    }
+
+    /* ======================================================
+       INTERACTIVE STORY GAME ENGINE (.ict-game-*)
+       ====================================================== */
+    @keyframes ictPopIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes ictBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes ictShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    @keyframes ictConfettiFall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(115px) rotate(360deg); opacity: 0; }
+    }
+
+    .ict-game-shell {
+      animation: ictPopIn 0.25s ease;
+    }
+    .ict-game-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .ict-game-title-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ict-game-hero-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      background: var(--primary-light);
+      border: 2px solid #c7d2fe;
+      flex-shrink: 0;
+    }
+    .ict-game-hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ict-game-star-pill {
+      background: #fef3c7;
+      border: 1.5px solid #fcd34d;
+      color: #92400e;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .ict-game-sound-btn {
+      min-height: 36px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-color);
+      background: #f8fafc;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Adventure Progress Map */
+    .ict-game-map {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 10px 8px;
+    }
+    .ict-map-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 4px 2px;
+      font-family: inherit;
+    }
+    .ict-map-node:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+    .ict-map-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+      border: 2px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #64748b;
+      transition: all 0.2s ease;
+    }
+    .ict-map-node.is-current .ict-map-circle {
+      border-color: var(--game-accent, #4f46e5);
+      background: var(--game-accent, #4f46e5);
+      color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.18);
+      animation: ictBounce 1.8s infinite;
+    }
+    .ict-map-node.is-done .ict-map-circle {
+      border-color: #10b981;
+      background: #10b981;
+      color: #ffffff;
+    }
+    .ict-map-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    /* Story Scene Card */
+    .ict-story-stage {
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      border: 2px solid #e2e8f0;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    .ict-story-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .ict-scene-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 5px 12px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #1e293b;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+    .ict-story-bubble-wrap {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .ict-story-icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+    .ict-story-bubble {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+      flex: 1;
+    }
+    .ict-story-heading {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .ict-story-text {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.75;
+      color: #334155;
+    }
+    @media (max-width: 480px) {
+      .ict-story-bubble-wrap { flex-direction: column; }
+      .ict-story-icon-box { width: 48px; height: 48px; font-size: 26px; }
+    }
+
+    /* Challenge Card */
+    .ict-challenge-card {
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .ict-challenge-prompt {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 12px;
+      line-height: 1.55;
+    }
+    .ict-gchoice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .ict-gchoice-btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border-color);
+      background: #f8fafc;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+    .ict-gchoice-btn:hover:not(:disabled) {
+      border-color: var(--game-accent, #4f46e5);
+      background: #eef2ff;
+      transform: translateY(-1px);
+    }
+    .ict-gchoice-btn.is-correct {
+      background: var(--success-light);
+      border-color: var(--success);
+      color: #065f46;
+    }
+    .ict-gchoice-btn.is-wrong {
+      background: var(--danger-light);
+      border-color: var(--danger);
+      color: #991b1b;
+      animation: ictShake 0.3s ease;
+    }
+
+    /* Match Mechanic */
+    .ict-match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .ict-match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ict-match-col-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #64748b;
+      text-align: center;
+      margin-bottom: 2px;
+    }
+    .ict-match-card {
+      min-height: 54px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .ict-match-card.is-selected {
+      border-color: var(--game-accent, #4f46e5);
+      background: #eef2ff;
+      color: #3730a3;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+    }
+    .ict-match-card.is-matched {
+      border-color: #10b981;
+      background: #ecfdf5;
+      color: #065f46;
+      opacity: 0.88;
+    }
+    .ict-match-card.is-wrong-flash {
+      border-color: #ef4444;
+      background: #fef2f2;
+      animation: ictShake 0.3s ease;
+    }
+
+    /* Sort Mechanic */
+    .ict-sort-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .ict-sort-chip {
+      min-height: 44px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      transition: all 0.15s ease;
+    }
+    .ict-sort-chip.is-selected {
+      border-color: var(--game-accent, #4f46e5);
+      background: #eef2ff;
+      color: #3730a3;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+    }
+    .ict-sort-baskets {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 520px) {
+      .ict-sort-baskets { grid-template-columns: 1fr 1fr; }
+    }
+    .ict-basket-btn {
+      padding: 14px 12px;
+      border-radius: 16px;
+      border: 2px dashed #94a3b8;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ict-basket-btn.is-ready {
+      border-color: var(--game-accent, #4f46e5);
+      background: #eef2ff;
+      border-style: solid;
+    }
+    .ict-basket-title {
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+    .ict-basket-placed {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .ict-placed-tag {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Takeaway Box */
+    .ict-takeaway-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+      border: 2px solid #6ee7b7;
+      color: #065f46;
+      animation: ictPopIn 0.25s ease;
+    }
+    .ict-takeaway-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+    .ict-takeaway-text {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #064e3b;
+    }
+
+    /* Victory Screen */
+    .ict-victory-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #eef2ff 55%, #ecfdf5 100%);
+      border: 2px solid #c7d2fe;
+      border-radius: 22px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(79, 70, 229, 0.14);
+      position: relative;
+      overflow: hidden;
+      animation: ictPopIn 0.3s ease;
+    }
+    .ict-confetti-piece {
+      position: absolute;
+      top: 0;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      animation: ictConfettiFall 2.2s linear infinite;
+      pointer-events: none;
+    }
+    .ict-victory-trophy {
+      font-size: 52px;
+      line-height: 1;
+      margin-bottom: 8px;
+      display: inline-block;
+      animation: ictBounce 1.5s infinite;
+    }
+    .ict-victory-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 6px;
+    }
+    .ict-victory-sub {
+      font-size: 14.5px;
+      color: #475569;
+      margin: 0 0 16px;
+      line-height: 1.6;
+    }
+    .ict-recap-list {
+      text-align: left;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 0 auto 18px;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #1e293b;
+    }
+    .ict-victory-cta {
+      width: 100%;
+      max-width: 420px;
+      min-height: 52px;
+      font-size: 15.5px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.28);
+    }
   </style>
 </head>
 <body class="ict-fallback-wrap">
@@ -747,7 +1248,7 @@
         <div class="subject-title-icon" aria-hidden="true">💻</div>
         <div>
           <h1 class="bn-text" lang="bn">তথ্য ও যোগাযোগ প্রযুক্তি (ICT)</h1>
-          <p class="bn-text" lang="bn">সপ্তম শ্রেণি • ৩টি অধ্যায় (অধ্যায় ৩–৫), ৯০টি অধ্যায়ভিত্তিক MCQ, ৬০টি জ্ঞানমূলক ও ৫টি মডেল টেস্ট</p>
+          <p class="bn-text" lang="bn">সপ্তম শ্রেণি • গল্পের মজার গেম, ৩টি অধ্যায় (অধ্যায় ৩–৫), ৯০টি MCQ, ৬০টি জ্ঞানমূলক ও ৫টি মডেল টেস্ট</p>
         </div>
       </div>
     </div>
@@ -809,6 +1310,7 @@
 
       <div class="ict-mode-tabs" role="tablist">
         <button type="button" class="ict-tab-btn is-active" data-mode="summary">📖 সারসংক্ষেপ</button>
+        <button type="button" class="ict-tab-btn is-game-tab" data-mode="game">🎮 গেম</button>
         <button type="button" class="ict-tab-btn" data-mode="mcq">🎯 MCQ (৩০টি)</button>
         <button type="button" class="ict-tab-btn" data-mode="gyan">🧠 জ্ঞানমূলক (২০টি)</button>
       </div>
@@ -1304,6 +1806,62 @@
     var MCQ_MODEL_TESTS = buildMcqModelTests();
     var GYAN_MODEL_TESTS = buildGyanModelTests();
 
+
+    // =========================================================================
+    // 4B. SYNTHESIZED GAME SOUND EFFECTS (Web Audio API) & STORY GAMES DATA
+    // =========================================================================
+    var GameSFX = (function () {
+      var ctx = null;
+      function getCtx() {
+        if (typeof window === "undefined") return null;
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!ctx) ctx = new AC();
+        if (ctx.state === "suspended") ctx.resume().catch(function () {});
+        return ctx;
+      }
+      function playTone(freq, duration, type, delay, gainVal) {
+        try {
+          var ac = getCtx();
+          if (!ac) return;
+          var t0 = ac.currentTime + (delay || 0);
+          var osc = ac.createOscillator();
+          var gain = ac.createGain();
+          osc.type = type || "sine";
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(gainVal || 0.12, t0);
+          gain.gain.exponentialRampToValueAtTime(0.001, t0 + duration);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(t0);
+          osc.stop(t0 + duration + 0.02);
+        } catch (e) {}
+      }
+      return {
+        tap: function (muted) { if (!muted) playTone(520, 0.06, "sine", 0, 0.08); },
+        correct: function (muted) {
+          if (muted) return;
+          playTone(523.25, 0.12, "triangle", 0, 0.14);
+          playTone(659.25, 0.14, "triangle", 0.09, 0.14);
+          playTone(783.99, 0.22, "triangle", 0.18, 0.15);
+        },
+        wrong: function (muted) {
+          if (muted) return;
+          playTone(220, 0.14, "sawtooth", 0, 0.08);
+          playTone(185, 0.18, "sawtooth", 0.11, 0.08);
+        },
+        win: function (muted) {
+          if (muted) return;
+          playTone(523.25, 0.12, "triangle", 0, 0.15);
+          playTone(659.25, 0.12, "triangle", 0.1, 0.15);
+          playTone(783.99, 0.14, "triangle", 0.2, 0.15);
+          playTone(1046.5, 0.35, "triangle", 0.32, 0.18);
+        }
+      };
+    })();
+
+    var ICT_GAMES = {"ch3": {"title": "রায়হানের সাইবার পুলিশ মিশন", "heroName": "রায়হান", "heroEmoji": "👮‍♂️", "themeColor": "#4f46e5", "themeBg": "linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%)", "steps": [{"id": "ict3-g1", "mapLabel": "কপিরাইট", "icon": "🎵", "title": "ধাপ ১: বন্ধুর গান কে নকল করল?", "sceneTitle": "রায়হানের কম্পিউটার রুম", "story": "রায়হানের বন্ধু তন্ময় নিজের বুদ্ধি দিয়ে দারুণ একটা গান আর ছোট্ট গেম বানিয়েছে। বাড়ি বা সাইকেল যেমন বস্তুগত সম্পদ, তেমনি গান, কবিতা, বই আর সফটওয়্যার হলো 'বুদ্ধিভিত্তিক সম্পদ'! কেউ যেন অনুমতি ছাড়া নকল (পাইরেটেড কপি) করতে না পারে, তাই আছে 'কপিরাইট আইন' (প্রথম পাস হয় ১৬৬২ সালে যুক্তরাজ্যে; বাংলাদেশে ২০০০ সালের আইনে লেখকের মৃত্যুর পরও ৬০ বছর থাকে!)। বই বিক্রি হলে লেখক যে টাকা পান, তার নাম 'রয়্যালটি'। তবে পড়ালেখার কাজে একটু ফটোকপি করলে দোষ নেই—ওটা 'ফেয়ার ইউজ'!", "type": "match", "prompt": "সাইবার পুলিশের প্রথম কাজ! বাম পাশের কার্ড ট্যাপ করে ডান পাশের সঠিক অর্থের সাথে মেলাও:", "pairs": [{"id": "p1", "left": "রয়্যালটি", "right": "বই বিক্রির অর্থ থেকে লেখকের পাওয়া অংশ"}, {"id": "p2", "left": "ফেয়ার ইউজ", "right": "পড়ালেখার কাজে বই ফটোকপি করা"}, {"id": "p3", "left": "বাংলাদেশে কপিরাইটের মেয়াদ", "right": "লেখকের মৃত্যুর পর ৬০ বছর"}], "takeaway": "১৬৬২ সালে যুক্তরাজ্যে প্রথম কপিরাইট আইন হয়। বাংলাদেশে কপিরাইটের মেয়াদ ৬০ বছর। অনুমোদন ছাড়া কপি হলো 'পাইরেটেড কপি', লেখকের ভাগ হলো 'রয়্যালটি', আর পড়ার কাজে কপি হলো 'ফেয়ার ইউজ'।"}, {"id": "ict3-g2", "mapLabel": "মুক্ত দর্শন", "icon": "🌐", "title": "ধাপ ২: ফ্রি শেয়ার করার জাদু!", "sceneTitle": "মুক্ত জ্ঞানের বাগান", "story": "রায়হান দেখল ইন্টারনেটে অনেক ভালো মানুষ বলেন—'আমার বানানো বই বা সফটওয়্যার সবাই ফ্রি ব্যবহার করো আর আরও সুন্দর করো!' এই ভালো চিন্তাটার নাম 'মুক্ত দর্শন' (Open Source Philosophy)—যার সবচেয়ে বড় উদাহরণ হলো 'উইকিপিডিয়া'! কপিরাইটের একদম উল্টো হলো 'কপিলেফট' (সবাই কপি করতে পারবে), আর কপিরাইট ও কপিলেফটের মাঝামাঝি লাইসেন্সের নাম 'ক্রিয়েটিভ কমন্স'!", "type": "choice", "prompt": "রায়হান চায় তার বানানো নোট সবাই আনন্দের সাথে কপি করে পড়ুক। কপিরাইটের একদম উল্টো এই ব্যবস্থার নাম কী?", "options": [{"text": "পাইরেসি", "correct": false, "feedback": "উহু! পাইরেসি মানে তো অনুমতি ছাড়া চুরি করে নকল করা। সবাইকে কপি করার অনুমতি দেওয়াকে কী বলে?"}, {"text": "কপিলেফট (Copyleft)", "correct": true, "feedback": "একদম ঠিক! কপিরাইটের উল্টো হলো কপিলেফট, আর মাঝামাঝি হলো ক্রিয়েটিভ কমন্স!"}, {"text": "হ্যাকিং", "correct": false, "feedback": "না না, হ্যাকিং মানে তো অনুমতি ছাড়া অন্যের কম্পিউটারে ঢোকা! আবার বাছো।"}], "takeaway": "মুক্ত দর্শনের ইংরেজি Open Source Philosophy (যেমন: উইকিপিডিয়া)। কপিরাইটের উল্টো হলো কপিলেফট, আর দুটোর মাঝামাঝি হলো ক্রিয়েটিভ কমন্স।"}, {"id": "ict3-g3", "mapLabel": "হ্যাকার ধরো", "icon": "🕵️", "title": "ধাপ ৩: ভালো টুপি নাকি কালো টুপি?", "sceneTitle": "সাইবার কন্ট্রোল স্টেশন", "story": "অনুমতি ছাড়া অন্যের কম্পিউটার বা ওয়েবসাইটে ঢোকাকে বলে 'হ্যাকিং'! তবে সব হ্যাকার এক নয়—যারা কোনো ক্ষতি না করে শুধু সিস্টেমের দুর্বলতা খুঁজে বের করে, তারা 'হোয়াইট হ্যাট হ্যাকার'। আর যারা তথ্য চুরি করে বা ওয়েবসাইট অচল করে ক্ষতি করে, তারা 'ব্ল্যাক হ্যাট হ্যাকার'! (১৯৮৩ সালে ১৯ বছরের এক ছেলে যুক্তরাষ্ট্রের প্রতিরক্ষা বাহিনীর সাইট হ্যাক করেছিল)।", "type": "sort", "prompt": "সঠিক ঝুড়িতে রাখো! আগে একটা কার্ড ট্যাপ করো, তারপর সঠিক ঝুড়িতে ট্যাপ করো:", "baskets": [{"id": "safe", "label": "✅ নিরাপদ ও নৈতিক কাজ"}, {"id": "bad", "label": "🚨 অনৈতিক / ব্ল্যাক হ্যাট কাজ"}], "items": [{"id": "i1", "text": "শক্তিশালী ও গোপন পাসওয়ার্ড ব্যবহার করা", "basket": "safe"}, {"id": "i2", "text": "অন্যের ওয়েবসাইট ইচ্ছা করে অচল করা", "basket": "bad"}, {"id": "i3", "text": "অনলাইনে শালীন ও সুন্দর ভাষায় মন্তব্য করা", "basket": "safe"}, {"id": "i4", "text": "অন্যের ক্রেডিট কার্ডের নম্বর চুরি করা", "basket": "bad"}], "takeaway": "ক্ষতি না করে ঢুকলে হোয়াইট হ্যাট হ্যাকার, আর ক্ষতি করলে ব্ল্যাক হ্যাট হ্যাকার। অনলাইনে শক্তিশালী পাসওয়ার্ড রাখা ও শালীন আচরণ করা জরুরি।"}, {"id": "ict3-g4", "mapLabel": "ভাইরাস সতর্কতা", "icon": "🦠", "title": "ধাপ ৪: দুষ্টু ভাইরাস আর লটারির ফাঁদ!", "sceneTitle": "রায়হানের ই-মেইল ইনবক্স", "story": "মানুষের যেমন অসুখ হয়, কম্পিউটারেও দুষ্টু প্রোগ্রাম বা 'ভাইরাস' ঢুকে সব নষ্ট করে! ১৯৯৯ সালে 'Melissa' ভাইরাসের জন্য মাইক্রোসফটের ই-মেইল সার্ভার বন্ধ করতে হয়েছিল (নির্মাতা ডেভিড স্মিথের ১০ বছর জেল হয়!), আর ২০০৪ সালে 'Mydoom Worm' একদিনে আড়াই লক্ষ কম্পিউটার আক্রান্ত করেছিল! হঠাৎ রায়হানের ই-মেইলে অচেনা একজন লিখল—'তুমি ১০ লাখ টাকা লটারি জিতেছ! তাড়াতাড়ি বাবার ক্রেডিট কার্ডের নম্বর পাঠাও!'", "type": "choice", "prompt": "রায়হান এখন এই অচেনা লটারির ই-মেইল দেখে কী করবে?", "options": [{"text": "খুশি হয়ে বাবার ক্রেডিট কার্ডের নম্বর পাঠিয়ে দেবে", "correct": false, "feedback": "সাবধান! কার্ডের নম্বর জানলেই প্রতারকেরা সব টাকা তুলে নেবে! আবার ভাবো।"}, {"text": "এটি সাইবার প্রতারণা—সাড়া দেবে না ও কার্ডের নম্বর গোপন রাখবে", "correct": true, "feedback": "সাবাশ সাইবার পুলিশ! অচেনা লটারির মেইল সবসময় প্রতারণা!"}, {"text": "সব বন্ধুদের কাছে মেইলটা ফরোয়ার্ড করে দেবে", "correct": false, "feedback": "না! এতে বন্ধুরাও প্রতারণার ফাঁদে পড়তে পারে। নিরাপদ কাজটা বাছো!"}], "takeaway": "১৯৯৯ সালে Melissa ভাইরাস (ডেভিড স্মিথ, ১০ বছর জেল) ও ২০০৪ সালে Mydoom Worm (একদিনে আড়াই লক্ষ কম্পিউটার) ব্যাপক ক্ষতি করে। অচেনা লটারির ই-মেইল প্রতারণা এবং ক্রেডিট কার্ডের নম্বর গোপন রাখতে হয়।"}, {"id": "ict3-g5", "mapLabel": "সৎ লেখক", "icon": "📝", "title": "ধাপ ৫: অন্যের রচনা নিজের নামে!", "sceneTitle": "স্কুলের রচনা প্রতিযোগিতা", "story": "স্কুলের রচনা প্রতিযোগিতায় রায়হানের এক বন্ধু ইন্টারনেট থেকে অন্য একজনের সুন্দর লেখা হুবহু কপি করে নিজের নামে জমা দিতে চাইল! অন্যের লেখা বা গবেষণা চুরি করে নিজের নামে চালিয়ে দেওয়ার নামই 'প্লেজিয়ারিজম' (Plagiarism)—এর কারণে বিখ্যাত সাংবাদিক ফরিদ জাকারিয়াকেও দায়িত্ব থেকে অব্যাহতি দেওয়া হয়েছিল, আর এখন বিশেষ সফটওয়্যার দিয়েই এটা সহজে ধরা পড়ে!", "type": "choice", "prompt": "মিশনের শেষ ধাপ! প্লেজিয়ারিজম এড়াতে রায়হান বন্ধুকে কী বুদ্ধি দেবে?", "options": [{"text": "অন্যের লেখা থেকে সাহায্য নিলে অবশ্যই মূল লেখকের নাম ও তথ্যসূত্র লিখবে", "correct": true, "feedback": "অসাধারণ! মূল লেখকের অবদান স্বীকার করলে আর প্লেজিয়ারিজম হয় না। মিশন সফল!"}, {"text": "মূল লেখকের নাম মুছে শুধু নিজের নাম বসিয়ে দেবে", "correct": false, "feedback": "ওটাই তো প্লেজিয়ারিজম—যেটা একদম অনৈতিক ও ধরা পড়ে যাবে!"}, {"text": "সারা রাত কম্পিউটার গেম খেলে রচনা আর লিখবেই না", "correct": false, "feedback": "গেমে অতিরিক্ত আসক্তি তো পড়াশোনা ও স্বাস্থ্যের ক্ষতি করে! সঠিক বুদ্ধিটা দাও।"}], "takeaway": "অন্যের লেখা নিজের নামে চালানোকে 'প্লেজিয়ারিজম' বলে। মূল লেখকের নাম ও উৎস উল্লেখ করলে প্লেজিয়ারিজম হয় না, আর গেম/ইন্টারনেট আসক্তি পড়াশোনার ক্ষতি করে।"}]}, "ch4": {"title": "নুসরাতের জাদুর কী-বোর্ড", "heroName": "নুসরাত", "heroEmoji": "👩‍💻", "themeColor": "#0284c7", "themeBg": "linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)", "steps": [{"id": "ict4-g1", "mapLabel": "বাংলা কী-বোর্ড", "icon": "⌨️", "title": "ধাপ ১: বাংলা লেখার ৩ সুপারস্টার!", "sceneTitle": "স্কুলের কম্পিউটার ল্যাব", "story": "নুসরাত আজ কম্পিউটারে সুন্দর একটা স্কুল ম্যাগাজিন বানাবে! তার টিচার বললেন—ওয়ার্ড প্রসেসরের প্রধান ইনপুট ডিভাইস হলো কী-বোর্ড। ১৯৬৫ সালে ঢাকা বিশ্ববিদ্যালয়ের অধ্যাপক 'শহিদ মুনীর চৌধুরী' প্রথম বিজ্ঞানসম্মত বাংলা কী-বোর্ড বানান। ১৯৮৫ সালে আসে 'শহীদ লিপি'। পরে আসে 'বিজয়' (চালু করতে Ctrl + Alt + B, ফন্ট SutonnyMJ, যুক্তবর্ণ লিখতে মাঝে ইংরেজি 'g' চাপতে হয়)। আর ২০০৭ সালে 'মেহেদী হাসান খান' বানান ফ্রি ও উচ্চারণভিত্তিক (ফোনেটিক) 'অভ্র' (চালু করতে F12, ফন্ট NikoshBAN; তিনি ২০২৫ সালে একুশে পদক পান!)।", "type": "match", "prompt": "প্রথম জাদু শেখো! বাম পাশের সাথে ডান পাশের সঠিক তথ্য মেলাও:", "pairs": [{"id": "p1", "left": "১৯৬৫: প্রথম বাংলা কী-বোর্ড", "right": "অধ্যাপক শহিদ মুনীর চৌধুরী"}, {"id": "p2", "left": "বিজয় চালু ও যুক্তবর্ণ", "right": "Ctrl + Alt + B এবং মাঝখানে 'g'"}, {"id": "p3", "left": "অভ্র (২০০৭) চালু করার কী", "right": "মেহেদী হাসান খান এবং F12"}], "takeaway": "১৯৬৫ সালে শহিদ মুনীর চৌধুরী প্রথম বাংলা কী-বোর্ড বানান। বিজয়: Ctrl+Alt+B, SutonnyMJ, যুক্তবর্ণ 'g'। অভ্র (২০০৭, মেহেদী হাসান খান, একুশে পদক ২০২৫): F12, NikoshBAN, ফোনেটিক।"}, {"id": "ict4-g2", "mapLabel": "কাট-কপি-পেস্ট", "icon": "✂️", "title": "ধাপ ২: ১ সেকেন্ডে ভুল ঠিক করার ম্যাজিক!", "sceneTitle": "নুসরাতের গল্পের পাতা", "story": "নুসরাত একটা মজার গল্প লিখেছে, কিন্তু দেখল একটা লাইন ভুল জায়গায় চলে গেছে! ডকুমেন্টের এই ভুল-ত্রুটি ঠিক করার নামই 'সম্পাদনা (Editing)'। পুরো লাইন আবার না লিখেই কী-বোর্ডের ৩টা জাদুর শর্টকাট দিয়ে ১ সেকেন্ডেই কাজটা করা যায়—কাট (Cut), কপি (Copy) আর পেস্ট (Paste—যার অর্থ আঠা লাগানো)!", "type": "match", "prompt": "৩টি জাদুর শর্টকাট মিলিয়ে নাও:", "pairs": [{"id": "p1", "left": "Ctrl + X", "right": "কাট (Cut) করা"}, {"id": "p2", "left": "Ctrl + C", "right": "কপি (Copy) করা"}, {"id": "p3", "left": "Ctrl + V", "right": "পেস্ট (আঠা লাগানো)"}], "takeaway": "ভুল ঠিক করা হলো সম্পাদনা (Editing)। কাট: Ctrl+X, কপি: Ctrl+C, পেস্ট (আঠা লাগানো): Ctrl+V, আর মুছতে Delete বা Backspace।"}, {"id": "ict4-g3", "mapLabel": "কার্সর দৌড়", "icon": "🏃‍♀️", "title": "ধাপ ৩: এক লাফে পাতার শেষে!", "sceneTitle": "৩ পাতার ম্যাগাজিন", "story": "নুসরাতের ম্যাগাজিনটা এখন ৩ পাতার হয়ে গেছে! ওপর-নিচ করতে অনেক সময় লাগছে। টিচার একটা দারুণ ট্রিক শেখালেন: লাইনের শুরুতে যেতে 'Home', লাইনের শেষে যেতে 'End'; আর পুরো ডকুমেন্টের একেবারে শুরুতে যেতে 'Ctrl + Home', আর পুরো ডকুমেন্টের একেবারে শেষে যেতে 'Ctrl + End'!", "type": "choice", "prompt": "নুসরাত এখন এক লাফে পুরো ৩ পাতার ডকুমেন্টের একেবারে শেষে যেতে চায়! কোন শর্টকাট চাপবে?", "options": [{"text": "শুধু Home কী", "correct": false, "feedback": "Home চাপলে তো শুধু ওই লাইনের শুরুতে যাবে! পুরো ডকুমেন্টের শেষে যেতে কী চাপতে হয়?"}, {"text": "Ctrl + End", "correct": true, "feedback": "বাহ! এক ক্লিকেই কার্সর দৌড়ে পুরো ডকুমেন্টের শেষে চলে গেছে!"}, {"text": "Ctrl + Home", "correct": false, "feedback": "Ctrl + Home চাপলে তো ডকুমেন্টের একেবারে শুরুতে চলে যাবে! শেষেরটা বাছো।"}], "takeaway": "লাইনের শুরু: Home, লাইনের শেষ: End। পুরো ডকুমেন্টের শুরু: Ctrl + Home, আর পুরো ডকুমেন্টের শেষ: Ctrl + End।"}, {"id": "ict4-g4", "mapLabel": "সাজানো-ফরম্যাট", "icon": "🎨", "title": "ধাপ ৪: লেখাকে সুন্দর করে সাজাও!", "sceneTitle": "ম্যাগাজিনের কভার পেজ", "story": "এবার নুসরাত চায় ম্যাগাজিনের শিরোনামটা দেখতে ঝকঝকে হোক! লেখাকে সুন্দর করে সাজানোর নাম 'ফরম্যাটিং (Formatting)'। লেখা মোটা (বোল্ড) করতে Ctrl + B, বাঁকা (ইটালিক) করতে Ctrl + I, নিচে দাগ (আন্ডারলাইন) করতে Ctrl + U; ১ পয়েন্ট বড় করতে Ctrl + ] আর ছোট করতে Ctrl + [! আর এলাইনমেন্ট ৪ রকম: বামে (Ctrl + L), ডানে (Ctrl + R), মাঝে (Ctrl + E) আর দুই দিক সমান বা জাস্টিফাইড (Ctrl + J)!", "type": "sort", "prompt": "শর্টকাটগুলো সঠিক ঝুড়িতে রাখো! আগে একটা কার্ড ট্যাপ করো, তারপর সঠিক ঝুড়িতে ট্যাপ করো:", "baskets": [{"id": "style", "label": "✨ লেখার স্টাইল ও আকার"}, {"id": "align", "label": "📐 এলাইনমেন্ট (বিন্যাস)"}], "items": [{"id": "i1", "text": "Ctrl + B (লেখা বোল্ড/মোটা করা)", "basket": "style"}, {"id": "i2", "text": "Ctrl + E (মাঝখানে এলাইন করা)", "basket": "align"}, {"id": "i3", "text": "Ctrl + ] (ফন্ট ১ পয়েন্ট বড় করা)", "basket": "style"}, {"id": "i4", "text": "Ctrl + J (দুই দিক সমান/জাস্টিফাইড)", "basket": "align"}], "takeaway": "সুন্দর করে সাজানো হলো ফরম্যাটিং। বোল্ড Ctrl+B, ইটালিক Ctrl+I, আন্ডারলাইন Ctrl+U, বড় Ctrl+], ছোট Ctrl+[। এলাইনমেন্ট ৪টি: বামে Ctrl+L, ডানে Ctrl+R, মাঝে Ctrl+E, জাস্টিফাইড Ctrl+J।"}, {"id": "ict4-g5", "mapLabel": "প্রিন্ট ও সেভ", "icon": "🖨️", "title": "ধাপ ৫: কাগজে ছাপানো ও নিরাপদে রাখা!", "sceneTitle": "প্রিন্টার টেবিল", "story": "নুসরাতের ম্যাগাজিন একদম রেডি! এখন কাগজে ছাপাতে (মুদ্রণ বা Print) লাগবে প্রিন্টার, প্রিন্টারের ড্রাইভার সফটওয়্যার আর কাগজ। আর ফাইলটা যেন পরে হারিয়ে না যায়, তাই সুন্দর নাম দিয়ে নিজের ফোল্ডারে সেভ করে রাখল (সাধারণত ফাইল 'মাই ডকুমেন্ট' ফোল্ডারে সেভ হয়)—এর নামই 'ডকুমেন্ট ব্যবস্থাপনা'!", "type": "choice", "prompt": "শেষ ধাপ! নুসরাত তার ম্যাগাজিনটি প্রিন্ট করতে কী-বোর্ডে কোন শর্টকাট চাপবে?", "options": [{"text": "Ctrl + P", "correct": true, "feedback": "দারুণ! প্রিন্টার চালু হয়ে সুন্দর ম্যাগাজিন বের হয়ে এল! তুমি জিতে গেছ!"}, {"text": "Ctrl + V", "correct": false, "feedback": "Ctrl + V তো পেস্ট (আঠা লাগানো)! Print-এর প্রথম অক্ষর দিয়ে শর্টকাটটা ভাবো।"}, {"text": "Ctrl + X", "correct": false, "feedback": "Ctrl + X চাপলে তো কাট হয়ে যাবে! Print করার শর্টকাটটা বাছো।"}], "takeaway": "প্রিন্ট করার শর্টকাট Ctrl + P। ফাইল সাধারণত 'মাই ডকুমেন্ট' ফোল্ডারে সেভ হয়, আর গুছিয়ে ফোল্ডারে রাখাকে 'ডকুমেন্ট ব্যবস্থাপনা' বলে।"}]}, "ch5": {"title": "সারা ও আকাশের ইন্টারনেট অভিযান", "heroName": "সারা ও আকাশ", "heroEmoji": "🚀", "themeColor": "#0d9488", "themeBg": "linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%)", "steps": [{"id": "ict5-g1", "mapLabel": "হারানো বই", "icon": "📘", "title": "ধাপ ১: পরীক্ষার আগের রাতে বই হারাল!", "sceneTitle": "সারার পড়ার ঘর", "story": "আগামীকাল সারার বাংলা পরীক্ষা, কিন্তু তার বাংলা বইটা খুঁজে পাওয়া যাচ্ছে না! সারা তো কাঁদো কাঁদো! তখন বাবা হেসে বললেন—'ভয় নেই! ইন্টারনেটে জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড (NCTB)-এর ওয়েবসাইট www.nctb.gov.bd থেকে সব ক্লাসের বইয়ের ই-বুক ফ্রি ডাউনলোড করা যায়!' আর শিক্ষা মন্ত্রণালয়ের সব নোটিশ পাওয়া যায় www.moedu.gov.bd-এ। কয়েক মিনিটেই সারা বই পেয়ে গেল!", "type": "choice", "prompt": "সারার হারানো পাঠ্যবইটির ই-বুক ফ্রি ডাউনলোড করতে কোন ওয়েবসাইটে যেতে হবে?", "options": [{"text": "www.nctb.gov.bd", "correct": true, "feedback": "একদম ঠিক! NCTB-এর ওয়েবসাইটেই সব শ্রেণির পাঠ্যবইয়ের ই-বুক ফ্রি পাওয়া যায়!"}, {"text": "www.w3schools.com", "correct": false, "feedback": "ওখানে তো প্রোগ্রামিং শেখা যায়! আমাদের দেশের পাঠ্যবইয়ের বোর্ডের সাইট কোনটি?"}, {"text": "www.coursera.org", "correct": false, "feedback": "কোর্সেরায় তো বিদেশি অনলাইন কোর্স আছে! NCTB-এর ওয়েবসাইটটি বাছো।"}], "takeaway": "NCTB (National Curriculum and Textbook Board)-এর ওয়েবসাইট www.nctb.gov.bd থেকে ফ্রি ই-বুক পাওয়া যায়, আর শিক্ষা মন্ত্রণালয়ের সাইট www.moedu.gov.bd।"}, {"id": "ict5-g2", "mapLabel": "জ্ঞানভাণ্ডার", "icon": "🌍", "title": "ধাপ ২: প্লুটো কি এখনো গ্রহ?", "sceneTitle": "আকাশের মহাকাশ গবেষণা", "story": "আকাশ গুগল সার্চ ইঞ্জিনে খুঁজে জানল—প্লুটো আর গ্রহ নয়! তারপর তারা ঢুকল বিশ্বের সবচেয়ে বড় মুক্ত বিশ্বকোষ 'উইকিপিডিয়া'-তে (২০০-র বেশি ভাষায় চালু; ইংরেজিতে প্রায় ৭০ লক্ষ ও বাংলায় ১ লক্ষ ৬০ হাজারের বেশি নিবন্ধ!)। আর ভিডিও দেখে অঙ্ক-বিজ্ঞান শিখতে তারা ঢুকল 'খান একাডেমি'-তে—যেটি ২০০৬ সালে বাংলাদেশি বংশোদ্ভূত 'সালমান খান' বানিয়েছেন (প্রায় ১০ হাজার ভিডিও; বাংলায় বিজ্ঞান আছে bn.khanacademy.org-এ)!", "type": "match", "prompt": "জ্ঞানের ৩টি দারুণ জায়গা মিলিয়ে নাও:", "pairs": [{"id": "p1", "left": "উইকিপিডিয়া", "right": "২০০+ ভাষার মুক্ত বিশ্বকোষ (ইংরেজি ৭০ লক্ষ)"}, {"id": "p2", "left": "খান একাডেমি (২০০৬)", "right": "সালমান খান প্রতিষ্ঠিত (১০ হাজার ভিডিও)"}, {"id": "p3", "left": "সার্চ ইঞ্জিন (গুগল/ইয়াহু)", "right": "ইন্টারনেট থেকে তথ্য খুঁজে বের করার টুল"}], "takeaway": "উইকিপিডিয়ায় ২০০+ ভাষা (ইংরেজি ৭০ লক্ষ, বাংলা ১ লক্ষ ৬০ হাজার+)। সালমান খান ২০০৬ সালে খান একাডেমি গড়েন (বাংলা বিজ্ঞান: bn.khanacademy.org, ৪টি ভাগ)।"}, {"id": "ict5-g3", "mapLabel": "সেরা ওয়েবসাইট", "icon": "🧭", "title": "ধাপ ৩: কোন বিষয়ের জন্য কোন সাইট?", "sceneTitle": "বন্ধুদের স্টাডি ক্লাব", "story": "সারা ইংরেজি শিখতে চায় 'বিবিসি জানালা'-য়, বাংলা কোর্স করতে চায় 'shikkhok.com'-এ! আকাশ গণিতের প্রশ্ন করতে চায় 'themathdoctors.org' (Dr. Math) আর 'matholympiad.org.bd'-এ, আর বিজ্ঞানের পরীক্ষা শিখতে চায় 'learningscientists.org'-এ! আর তাদের বন্ধু সুনাইরা প্রোগ্রামিং শিখছে 'w3schools.com' ও 'tutorialspoint.com'-এ!", "type": "sort", "prompt": "ওয়েবসাইটগুলো সঠিক ঝুড়িতে সাজাও! আগে কার্ড ট্যাপ করো, তারপর ঝুড়িতে ট্যাপ করো:", "baskets": [{"id": "mathsci", "label": "🧮 গণিত ও বিজ্ঞান শেখার সাইট"}, {"id": "langcode", "label": "💻 প্রোগ্রামিং ও ভাষা/বাংলা কোর্স"}], "items": [{"id": "i1", "text": "themathdoctors.org (Dr. Math)", "basket": "mathsci"}, {"id": "i2", "text": "w3schools.com (প্রোগ্রামিং)", "basket": "langcode"}, {"id": "i3", "text": "learningscientists.org (বিজ্ঞান)", "basket": "mathsci"}, {"id": "i4", "text": "বিবিসি জানালা ও shikkhok.com", "basket": "langcode"}], "takeaway": "ইংরেজি: বিবিসি জানালা; বাংলা কোর্স: shikkhok.com; গণিত: themathdoctors.org ও matholympiad.org.bd; বিজ্ঞান: learningscientists.org; প্রোগ্রামিং: w3schools.com ও tutorialspoint.com।"}, {"id": "ict5-g4", "mapLabel": "ভার্চুয়াল ক্লাস", "icon": "🎓", "title": "ধাপ ৪: ঘরে বসেই আমেরিকার ক্লাস!", "sceneTitle": "ডিজিটাল ভার্চুয়াল ক্লাসরুম", "story": "সারা অবাক হয়ে দেখল—দূরে থেকেও ইন্টারনেটে এক শহরের সেরা শিক্ষকের ক্লাস সারা দেশের ছাত্রছাত্রীরা একসাথে শুনতে পারে, এর নাম 'ভার্চুয়াল ক্লাসরুম'! শুধু তাই নয়, ইংরেজিতে ফ্রি কোর্স করার জন্য আছে Coursera, edX, Alison আর বিশ্বখ্যাত MIT-এর উন্মুক্ত কোর্স সাইট 'ocw.mit.edu'!", "type": "choice", "prompt": "বিশ্বখ্যাত এমআইটি (MIT)-এর ফ্রি উন্মুক্ত কোর্সগুলো কোন ওয়েবসাইটে পাওয়া যায়?", "options": [{"text": "www.moedu.gov.bd", "correct": false, "feedback": "ওটা তো বাংলাদেশের শিক্ষা মন্ত্রণালয়ের সাইট! MIT-এর নামের সাথে মেলে কোনটা?"}, {"text": "ocw.mit.edu", "correct": true, "feedback": "একদম ঠিক! MIT OpenCourseWare পাওয়া যায় ocw.mit.edu ঠিকানায়!"}, {"text": "www.nctb.gov.bd", "correct": false, "feedback": "ওখানে তো আমাদের পাঠ্যবই পাওয়া যায়! MIT-এর সাইটটি বাছো।"}], "takeaway": "ভার্চুয়াল ক্লাসরুমে দূর থেকে ক্লাস করা যায়। ইংরেজি ফ্রি কোর্সের সাইট: Coursera, edX, Alison এবং MIT-এর ocw.mit.edu।"}, {"id": "ict5-g5", "mapLabel": "মৌলিক বই ও টেস্ট", "icon": "🏆", "title": "ধাপ ৫: নিউটনের বই আর অনলাইন পরীক্ষা!", "sceneTitle": "অভিযানের শেষ ধাপ", "story": "সার্চ ইঞ্জিনে সঠিক শব্দ লিখে আকাশ খুঁজে পেল বিজ্ঞানী নিউটনের বিখ্যাত মৌলিক বই 'প্রিন্সিপিয়া ম্যাথমেটিকা' আর চার্লস ডারউইনের 'দি অরিজিন অব স্পেসিস'! আর তাদের বন্ধু রতন অনলাইনে পরীক্ষা দিয়ে সাথে সাথেই নিজের ভুল আর শুদ্ধ উত্তর জেনে নিল—ঠিক যেমন তুমি এই ধাপ শেষ করলেই MCQ পরীক্ষা দেবে!", "type": "match", "prompt": "শেষ মিশন! ৩টি জোড়া মিলিয়ে অভিযান জিতে নাও:", "pairs": [{"id": "p1", "left": "নিউটনের মৌলিক গ্রন্থ", "right": "প্রিন্সিপিয়া ম্যাথমেটিকা"}, {"id": "p2", "left": "ডারউইনের মৌলিক গ্রন্থ", "right": "দি অরিজিন অব স্পেসিস"}, {"id": "p3", "left": "অনলাইন পরীক্ষার বড় সুবিধা", "right": "ভুলের শুদ্ধ উত্তর সাথে সাথে জানা যায়"}], "takeaway": "নিউটনের গ্রন্থ: প্রিন্সিপিয়া ম্যাথমেটিকা; ডারউইনের গ্রন্থ: দি অরিজিন অব স্পেসিস। অনলাইন পরীক্ষায় সাথে সাথে নিজের প্রস্তুতি ও ভুলের সঠিক উত্তর জানা যায়।"}]}};
+
     // =========================================================================
     // 5. APPLICATION STATE (Gamified Points, Streak, Per-Stage & Test Progress)
     // =========================================================================
@@ -1323,8 +1881,73 @@
       mcqProgress: {},
       // Map of gyan recall: key -> "open" | "known" | "unknown"
       gyanOpen: {},
-      gyanSelf: {}
+      gyanSelf: {},
+      // Story Game state
+      soundMuted: false,
+      gameProgress: {},
+      gameStepUI: {}
     };
+
+    function getGameProg(chId) {
+      if (!state.gameProgress[chId]) {
+        state.gameProgress[chId] = { currentStep: 0, completedSteps: [], finished: false };
+      }
+      return state.gameProgress[chId];
+    }
+
+    function getGameStepUI(step) {
+      if (!state.gameStepUI[step.id]) {
+        if (step.type === "choice") {
+          state.gameStepUI[step.id] = { solved: false, wrongIndices: [], feedback: "", isOk: false };
+        } else if (step.type === "match") {
+          var rightOrder = step.pairs.map(function (p) { return p.id; });
+          if (rightOrder.length >= 3) {
+            var first = rightOrder.shift();
+            rightOrder.push(first);
+          }
+          state.gameStepUI[step.id] = {
+            selectedLeft: null,
+            matchedIds: [],
+            wrongFlash: null,
+            rightOrder: rightOrder,
+            feedback: "",
+            solved: false
+          };
+        } else if (step.type === "sort") {
+          state.gameStepUI[step.id] = {
+            selectedItemId: null,
+            placed: {},
+            feedback: "",
+            isOk: false,
+            solved: false
+          };
+        }
+      }
+      return state.gameStepUI[step.id];
+    }
+
+    function completeGameStep(chId, stepIdx) {
+      var gp = getGameProg(chId);
+      if (gp.completedSteps.indexOf(stepIdx) === -1) {
+        gp.completedSteps.push(stepIdx);
+        state.points += 15;
+        state.streak += 1;
+        state.correctCount += 1;
+      }
+      saveState();
+      updateHud();
+    }
+
+    function resetChapterGame(chId) {
+      stopAllAudio();
+      var game = ICT_GAMES[chId];
+      if (game) {
+        game.steps.forEach(function (s) { delete state.gameStepUI[s.id]; });
+      }
+      state.gameProgress[chId] = { currentStep: 0, completedSteps: [], finished: false };
+      saveState();
+      renderChapterBody();
+    }
 
     function loadState() {
       try {
@@ -1337,6 +1960,8 @@
             state.correctCount = Number(parsed.correctCount) || 0;
             state.mcqProgress = parsed.mcqProgress || {};
             state.gyanSelf = parsed.gyanSelf || {};
+            state.soundMuted = Boolean(parsed.soundMuted);
+            state.gameProgress = parsed.gameProgress || {};
           }
         }
       } catch (e) {}
@@ -1349,7 +1974,9 @@
           streak: state.streak,
           correctCount: state.correctCount,
           mcqProgress: state.mcqProgress,
-          gyanSelf: state.gyanSelf
+          gyanSelf: state.gyanSelf,
+          soundMuted: state.soundMuted,
+          gameProgress: state.gameProgress
         }));
       } catch (e) {}
     }
@@ -1394,6 +2021,11 @@
       chGrid.innerHTML = "";
       CHAPTERS.forEach(function (ch) {
         var solved = getChapterSolvedCount(ch.id);
+        var game = ICT_GAMES[ch.id];
+        var gp = getGameProg(ch.id);
+        var gDone = gp.completedSteps ? gp.completedSteps.length : 0;
+        var gTotal = game ? game.steps.length : 5;
+        var gFinished = gp.finished || gDone >= gTotal;
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "ict-chapter-card";
@@ -1407,6 +2039,7 @@
             '</div>' +
           '</div>' +
           '<div class="ict-card-meta">' +
+            '<span class="ict-mini-chip ' + (gFinished ? 'is-done' : 'is-game-chip') + '">🎮 গেম: ' + (gFinished ? 'সম্পন্ন ✅' : toBn(gDone) + '/' + toBn(gTotal) + ' ধাপ') + '</span>' +
             '<span class="ict-mini-chip">📖 ' + toBn(ch.summaries.length) + 'টি পাঠ-সার</span>' +
             '<span class="ict-mini-chip ' + (solved === ch.mcqs.length ? 'is-done' : '') + '">🎯 MCQ ' + toBn(solved) + '/' + toBn(ch.mcqs.length) + '</span>' +
             '<span class="ict-mini-chip">🧠 ' + toBn(ch.gyan.length) + 'টি জ্ঞানমূলক</span>' +
@@ -1505,11 +2138,472 @@
 
       if (state.activeMode === "summary") {
         renderSummaryMode(ch, container);
+      } else if (state.activeMode === "game") {
+        renderChapterGameMode(ch, container);
       } else if (state.activeMode === "mcq") {
         renderChapterMcqMode(ch, container);
       } else {
         renderChapterGyanMode(ch, container);
       }
+    }
+
+    function renderChapterGameMode(ch, container) {
+      var game = ICT_GAMES[ch.id];
+      if (!game) {
+        container.innerHTML = '<div class="ict-progress-wrap">এই অধ্যায়ের গেম পাওয়া যায়নি।</div>';
+        return;
+      }
+      var gp = getGameProg(ch.id);
+      var totalSteps = game.steps.length;
+      var doneCount = gp.completedSteps.length;
+
+      var shell = document.createElement("div");
+      shell.className = "ict-game-shell";
+      shell.style.setProperty("--game-accent", game.themeColor);
+
+      // Game HUD
+      var hud = document.createElement("div");
+      hud.className = "ict-game-hud";
+
+      var titleBlock = document.createElement("div");
+      titleBlock.className = "ict-game-title-block";
+      titleBlock.innerHTML =
+        '<div class="ict-game-hero-avatar" aria-hidden="true">' + game.heroEmoji + '</div>' +
+        '<div>' +
+          '<div style="font-size:15.5px;font-weight:800;color:#0f172a;">🎮 ' + game.title + '</div>' +
+          '<div style="font-size:12.5px;color:#64748b;">গল্প খেলো, মজা করে শিখো — তারপর MCQ টেস্ট দাও!</div>' +
+        '</div>';
+
+      var hudCtrls = document.createElement("div");
+      hudCtrls.className = "ict-game-hud-controls";
+
+      var starPill = document.createElement("span");
+      starPill.className = "ict-game-star-pill";
+      starPill.textContent = "⭐ " + toBn(doneCount) + "/" + toBn(totalSteps);
+
+      var soundBtn = document.createElement("button");
+      soundBtn.type = "button";
+      soundBtn.className = "ict-game-sound-btn";
+      soundBtn.textContent = state.soundMuted ? "🔇 সাউন্ড অফ" : "🔊 সাউন্ড অন";
+      soundBtn.addEventListener("click", function () {
+        state.soundMuted = !state.soundMuted;
+        if (!state.soundMuted) GameSFX.tap(false);
+        saveState();
+        renderChapterBody();
+      });
+
+      var resetGameBtn = document.createElement("button");
+      resetGameBtn.type = "button";
+      resetGameBtn.className = "ict-game-sound-btn";
+      resetGameBtn.textContent = "🔄 আবার খেলো";
+      resetGameBtn.addEventListener("click", function () {
+        resetChapterGame(ch.id);
+      });
+
+      hudCtrls.appendChild(starPill);
+      hudCtrls.appendChild(soundBtn);
+      hudCtrls.appendChild(resetGameBtn);
+      hud.appendChild(titleBlock);
+      hud.appendChild(hudCtrls);
+      shell.appendChild(hud);
+
+      // Adventure Step Map
+      var mapDiv = document.createElement("div");
+      mapDiv.className = "ict-game-map";
+      mapDiv.setAttribute("role", "navigation");
+      mapDiv.setAttribute("aria-label", "গেমের ধাপসমূহ");
+      game.steps.forEach(function (s, idx) {
+        var isDone = gp.completedSteps.indexOf(idx) !== -1;
+        var isCurrent = !gp.finished && gp.currentStep === idx;
+        var unlocked = idx === 0 || gp.completedSteps.indexOf(idx - 1) !== -1 || isDone || gp.finished;
+        var nodeBtn = document.createElement("button");
+        nodeBtn.type = "button";
+        nodeBtn.className = "ict-map-node" + (isCurrent ? " is-current" : (isDone ? " is-done" : ""));
+        nodeBtn.disabled = !unlocked;
+        nodeBtn.innerHTML =
+          '<span class="ict-map-circle">' + (isDone ? "✓" : (unlocked ? toBn(idx + 1) : "🔒")) + '</span>' +
+          '<span class="ict-map-label">' + s.mapLabel + '</span>';
+        nodeBtn.addEventListener("click", function () {
+          stopAllAudio();
+          gp.finished = false;
+          gp.currentStep = idx;
+          GameSFX.tap(state.soundMuted);
+          saveState();
+          renderChapterBody();
+        });
+        mapDiv.appendChild(nodeBtn);
+      });
+      shell.appendChild(mapDiv);
+
+      // Victory Screen
+      if (gp.finished) {
+        var vCard = document.createElement("div");
+        vCard.className = "ict-victory-card";
+        var colors = ["#4f46e5", "#0ea5e9", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6"];
+        for (var ci = 0; ci < 14; ci++) {
+          var cf = document.createElement("span");
+          cf.className = "ict-confetti-piece";
+          cf.style.left = ((ci * 7 + 4) % 96) + "%";
+          cf.style.background = colors[ci % colors.length];
+          cf.style.animationDelay = ((ci * 0.19) % 1.8).toFixed(2) + "s";
+          vCard.appendChild(cf);
+        }
+
+        var vHeader = document.createElement("div");
+        vHeader.innerHTML =
+          '<div class="ict-victory-trophy" aria-hidden="true">🏆</div>' +
+          '<h3 class="ict-victory-title">সাবাশ! ' + game.title + ' সম্পন্ন!</h3>' +
+          '<p class="ict-victory-sub">তুমি ' + game.heroName + '-এর সাথে ৫টি মজার ধাপ জিতে <strong>৫টি স্টার ⭐⭐⭐⭐⭐</strong> পেয়েছ!<br/>গল্প খেলতে খেলতেই এই অধ্যায়ের আসল পড়াগুলো তৈরি হয়ে গেছে!</p>';
+        vCard.appendChild(vHeader);
+
+        var recap = document.createElement("div");
+        recap.className = "ict-recap-list";
+        var recapHtml = '<div style="font-weight:800;color:var(--primary-dark);margin-bottom:2px;">✨ গল্পে গল্পে যা শিখলে:</div>';
+        game.steps.forEach(function (s, i) {
+          recapHtml += '<div><strong>' + toBn(i + 1) + '. ' + s.mapLabel + ':</strong> ' + s.takeaway + '</div>';
+        });
+        recap.innerHTML = recapHtml;
+        vCard.appendChild(recap);
+
+        var ctaWrap = document.createElement("div");
+        ctaWrap.style.cssText = "display:flex;flex-direction:column;align-items:center;gap:10px;";
+
+        var goMcqBtn = document.createElement("button");
+        goMcqBtn.type = "button";
+        goMcqBtn.className = "ict-btn ict-btn-primary ict-victory-cta";
+        goMcqBtn.textContent = "🎯 এখন এই অধ্যায়ের MCQ টেস্ট দাও! →";
+        goMcqBtn.addEventListener("click", function () {
+          stopAllAudio();
+          state.activeMode = "mcq";
+          state.activeMcqStage = 0;
+          GameSFX.tap(state.soundMuted);
+          updateModeTabs();
+          renderChapterBody();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        var replayBtn = document.createElement("button");
+        replayBtn.type = "button";
+        replayBtn.className = "ict-btn";
+        replayBtn.textContent = "🔄 গল্পের গেমটা আবার খেলো";
+        replayBtn.addEventListener("click", function () {
+          resetChapterGame(ch.id);
+        });
+
+        ctaWrap.appendChild(goMcqBtn);
+        ctaWrap.appendChild(replayBtn);
+        vCard.appendChild(ctaWrap);
+
+        shell.appendChild(vCard);
+        container.appendChild(shell);
+        return;
+      }
+
+      // Active Step Story Stage
+      var stepIdx = Math.min(gp.currentStep, totalSteps - 1);
+      var step = game.steps[stepIdx];
+      var ui = getGameStepUI(step);
+      var stepDone = ui.solved || gp.completedSteps.indexOf(stepIdx) !== -1;
+
+      var storyStage = document.createElement("div");
+      storyStage.className = "ict-story-stage";
+      storyStage.style.background = game.themeBg;
+
+      var storyTop = document.createElement("div");
+      storyTop.className = "ict-story-top";
+
+      var sceneBadge = document.createElement("span");
+      sceneBadge.className = "ict-scene-badge";
+      sceneBadge.textContent = "📍 " + step.sceneTitle;
+
+      var listenStoryBtn = document.createElement("button");
+      listenStoryBtn.type = "button";
+      listenStoryBtn.className = "ict-btn ict-btn-primary ict-btn-sm";
+      listenStoryBtn.dataset.idleLabel = "🔊 গল্পটা শুনুন";
+      listenStoryBtn.textContent = "🔊 গল্পটা শুনুন";
+      listenStoryBtn.addEventListener("click", function () {
+        toggleBanglaAudio(step.title + "। " + step.story, listenStoryBtn, storyStage);
+      });
+
+      storyTop.appendChild(sceneBadge);
+      storyTop.appendChild(listenStoryBtn);
+
+      var bubbleWrap = document.createElement("div");
+      bubbleWrap.className = "ict-story-bubble-wrap";
+      bubbleWrap.innerHTML =
+        '<div class="ict-story-icon-box" aria-hidden="true">' + step.icon + '</div>' +
+        '<div class="ict-story-bubble">' +
+          '<h3 class="ict-story-heading">' + step.title + '</h3>' +
+          '<p class="ict-story-text">' + step.story + '</p>' +
+        '</div>';
+
+      storyStage.appendChild(storyTop);
+      storyStage.appendChild(bubbleWrap);
+      shell.appendChild(storyStage);
+
+      // Challenge Card
+      var chCard = document.createElement("div");
+      chCard.className = "ict-challenge-card";
+
+      var promptP = document.createElement("p");
+      promptP.className = "ict-challenge-prompt";
+      promptP.textContent = "🎯 " + step.prompt;
+      chCard.appendChild(promptP);
+
+      // Mechanic 1: Story Choice
+      if (step.type === "choice") {
+        var optList = document.createElement("div");
+        optList.className = "ict-gchoice-list";
+        var numLabels = ["১", "২", "৩"];
+        step.options.forEach(function (opt, oIdx) {
+          var isWrong = ui.wrongIndices.indexOf(oIdx) !== -1;
+          var isCorrect = stepDone && opt.correct;
+          var oBtn = document.createElement("button");
+          oBtn.type = "button";
+          oBtn.className = "ict-gchoice-btn" + (isCorrect ? " is-correct" : (isWrong ? " is-wrong" : ""));
+          oBtn.disabled = stepDone || isWrong;
+          oBtn.innerHTML =
+            '<span style="font-size:16px;">' + (isCorrect ? "✅" : (isWrong ? "❌" : numLabels[oIdx] + ".")) + '</span>' +
+            '<span>' + opt.text + '</span>';
+          oBtn.addEventListener("click", function () {
+            if (ui.solved) return;
+            if (opt.correct) {
+              ui.solved = true;
+              ui.isOk = true;
+              ui.feedback = opt.feedback;
+              GameSFX.correct(state.soundMuted);
+              completeGameStep(ch.id, stepIdx);
+            } else {
+              if (ui.wrongIndices.indexOf(oIdx) === -1) ui.wrongIndices.push(oIdx);
+              ui.isOk = false;
+              ui.feedback = opt.feedback;
+              GameSFX.wrong(state.soundMuted);
+            }
+            renderChapterBody();
+          });
+          optList.appendChild(oBtn);
+        });
+        chCard.appendChild(optList);
+
+        if (ui.feedback) {
+          var fb = document.createElement("div");
+          fb.className = "ict-q-feedback " + (ui.isOk ? "is-correct" : "is-wrong");
+          fb.textContent = ui.feedback;
+          chCard.appendChild(fb);
+        }
+      }
+
+      // Mechanic 2: Pair Matching
+      else if (step.type === "match") {
+        var mGrid = document.createElement("div");
+        mGrid.className = "ict-match-grid";
+
+        var leftCol = document.createElement("div");
+        leftCol.className = "ict-match-col";
+        leftCol.innerHTML = '<div class="ict-match-col-title">বাম পাশ (ট্যাপ করো)</div>';
+
+        step.pairs.forEach(function (p) {
+          var matched = stepDone || ui.matchedIds.indexOf(p.id) !== -1;
+          var selected = ui.selectedLeft === p.id;
+          var lBtn = document.createElement("button");
+          lBtn.type = "button";
+          lBtn.className = "ict-match-card" + (matched ? " is-matched" : (selected ? " is-selected" : ""));
+          lBtn.disabled = matched;
+          lBtn.textContent = (matched ? "✅ " : "") + p.left;
+          lBtn.addEventListener("click", function () {
+            ui.selectedLeft = p.id;
+            ui.wrongFlash = null;
+            ui.feedback = "";
+            GameSFX.tap(state.soundMuted);
+            renderChapterBody();
+          });
+          leftCol.appendChild(lBtn);
+        });
+
+        var rightCol = document.createElement("div");
+        rightCol.className = "ict-match-col";
+        rightCol.innerHTML = '<div class="ict-match-col-title">ডান পাশ (জোড়া মেলাও)</div>';
+
+        ui.rightOrder.forEach(function (pid) {
+          var p = step.pairs.find(function (x) { return x.id === pid; });
+          var matched = stepDone || ui.matchedIds.indexOf(p.id) !== -1;
+          var wrongFlash = ui.wrongFlash === p.id;
+          var rBtn = document.createElement("button");
+          rBtn.type = "button";
+          rBtn.className = "ict-match-card" + (matched ? " is-matched" : (wrongFlash ? " is-wrong-flash" : ""));
+          rBtn.disabled = matched;
+          rBtn.textContent = (matched ? "✅ " : "") + p.right;
+          rBtn.addEventListener("click", function () {
+            if (!ui.selectedLeft) {
+              ui.feedback = "আগে বাম পাশ থেকে একটা কার্ড ট্যাপ করো!";
+              GameSFX.tap(state.soundMuted);
+              renderChapterBody();
+              return;
+            }
+            if (ui.selectedLeft === p.id) {
+              if (ui.matchedIds.indexOf(p.id) === -1) ui.matchedIds.push(p.id);
+              ui.selectedLeft = null;
+              ui.wrongFlash = null;
+              GameSFX.correct(state.soundMuted);
+              if (ui.matchedIds.length === step.pairs.length) {
+                ui.solved = true;
+                ui.feedback = "দারুণ! সবগুলো জোড়া একদম ঠিকঠাক মিলিয়েছ!";
+                completeGameStep(ch.id, stepIdx);
+              } else {
+                ui.feedback = "";
+              }
+            } else {
+              ui.wrongFlash = p.id;
+              ui.feedback = "মেলেনি! আরেকবার ভালো করে দেখে জোড়া মেলাও।";
+              GameSFX.wrong(state.soundMuted);
+            }
+            renderChapterBody();
+          });
+          rightCol.appendChild(rBtn);
+        });
+
+        mGrid.appendChild(leftCol);
+        mGrid.appendChild(rightCol);
+        chCard.appendChild(mGrid);
+
+        if (ui.feedback) {
+          var mfb = document.createElement("div");
+          mfb.className = "ict-q-feedback " + (stepDone ? "is-correct" : "is-wrong");
+          mfb.textContent = ui.feedback;
+          chCard.appendChild(mfb);
+        }
+      }
+
+      // Mechanic 3: Sort into Baskets
+      else if (step.type === "sort") {
+        var unplaced = stepDone ? [] : step.items.filter(function (it) { return !ui.placed[it.id]; });
+        if (unplaced.length > 0) {
+          var hint = document.createElement("div");
+          hint.style.cssText = "font-size:13px;color:#64748b;font-weight:700;margin-bottom:8px;";
+          hint.textContent = ui.selectedItemId
+            ? "👇 এখন নিচের সঠিক ঝুড়িতে ট্যাপ করো!"
+            : "👆 আগে এখান থেকে একটা কার্ড ট্যাপ করো:";
+          chCard.appendChild(hint);
+
+          var itemsWrap = document.createElement("div");
+          itemsWrap.className = "ict-sort-items";
+          unplaced.forEach(function (it) {
+            var chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "ict-sort-chip" + (ui.selectedItemId === it.id ? " is-selected" : "");
+            chip.textContent = "🃏 " + it.text;
+            chip.addEventListener("click", function () {
+              ui.selectedItemId = it.id;
+              ui.feedback = "";
+              GameSFX.tap(state.soundMuted);
+              renderChapterBody();
+            });
+            itemsWrap.appendChild(chip);
+          });
+          chCard.appendChild(itemsWrap);
+        }
+
+        var basketsDiv = document.createElement("div");
+        basketsDiv.className = "ict-sort-baskets";
+        step.baskets.forEach(function (b) {
+          var placedHere = stepDone
+            ? step.items.filter(function (it) { return it.basket === b.id; })
+            : step.items.filter(function (it) { return ui.placed[it.id] === b.id; });
+          var bBtn = document.createElement("button");
+          bBtn.type = "button";
+          bBtn.className = "ict-basket-btn" + (ui.selectedItemId && !stepDone ? " is-ready" : "");
+          bBtn.disabled = stepDone;
+
+          var bHtml = '<span class="ict-basket-title">' + b.label + '</span><div class="ict-basket-placed">';
+          if (placedHere.length) {
+            placedHere.forEach(function (it) {
+              bHtml += '<span class="ict-placed-tag">✅ ' + it.text + '</span>';
+            });
+          } else {
+            bHtml += '<span style="font-size:12.5px;color:#94a3b8;">এখানে কার্ড রাখো...</span>';
+          }
+          bHtml += '</div>';
+          bBtn.innerHTML = bHtml;
+
+          bBtn.addEventListener("click", function () {
+            if (!ui.selectedItemId) {
+              ui.isOk = false;
+              ui.feedback = "আগে ওপর থেকে একটা কার্ড ট্যাপ করো, তারপর ঝুড়িতে রাখো!";
+              GameSFX.tap(state.soundMuted);
+              renderChapterBody();
+              return;
+            }
+            var item = step.items.find(function (it) { return it.id === ui.selectedItemId; });
+            if (!item) return;
+            if (item.basket === b.id) {
+              ui.placed[item.id] = b.id;
+              ui.selectedItemId = null;
+              ui.isOk = true;
+              GameSFX.correct(state.soundMuted);
+              if (Object.keys(ui.placed).length === step.items.length) {
+                ui.solved = true;
+                ui.feedback = "বাহ! সবগুলো কার্ড একদম ঠিক ঝুড়িতে রেখেছ!";
+                completeGameStep(ch.id, stepIdx);
+              } else {
+                ui.feedback = "ঠিক হয়েছে! এবার পরের কার্ডটা রাখো।";
+              }
+            } else {
+              ui.isOk = false;
+              ui.feedback = "এই ঝুড়িতে নয়! অন্য ঝুড়িটা চেষ্টা করে দেখো।";
+              GameSFX.wrong(state.soundMuted);
+            }
+            renderChapterBody();
+          });
+          basketsDiv.appendChild(bBtn);
+        });
+        chCard.appendChild(basketsDiv);
+
+        if (ui.feedback) {
+          var sfb = document.createElement("div");
+          sfb.className = "ict-q-feedback " + (ui.isOk || stepDone ? "is-correct" : "is-wrong");
+          sfb.textContent = ui.feedback;
+          chCard.appendChild(sfb);
+        }
+      }
+
+      // Takeaway + Next Step CTA when solved
+      if (stepDone) {
+        var takeaway = document.createElement("div");
+        takeaway.className = "ict-takeaway-box";
+        takeaway.innerHTML =
+          '<div class="ict-takeaway-title">💡 মজার আসল কথা (পরীক্ষায় কাজে লাগবে!):</div>' +
+          '<p class="ict-takeaway-text">' + step.takeaway + '</p>';
+        chCard.appendChild(takeaway);
+
+        var nextRow = document.createElement("div");
+        nextRow.style.cssText = "display:flex;justify-content:flex-end;margin-top:14px;";
+        var nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "ict-btn ict-btn-success";
+        nextBtn.style.cssText = "min-height:48px;padding:10px 20px;font-size:15px;";
+        var isLast = stepIdx === totalSteps - 1;
+        nextBtn.textContent = isLast
+          ? "🏆 গেম শেষ করো ও পুরস্কার নাও! →"
+          : "পরের ধাপে যাও (ধাপ " + toBn(stepIdx + 2) + ") →";
+        nextBtn.addEventListener("click", function () {
+          stopAllAudio();
+          if (stepIdx + 1 < totalSteps) {
+            gp.currentStep = stepIdx + 1;
+            GameSFX.tap(state.soundMuted);
+          } else {
+            gp.finished = true;
+            GameSFX.win(state.soundMuted);
+          }
+          saveState();
+          renderChapterBody();
+          window.scrollTo({ top: 140, behavior: "smooth" });
+        });
+        nextRow.appendChild(nextBtn);
+        chCard.appendChild(nextRow);
+      }
+
+      shell.appendChild(chCard);
+      container.appendChild(shell);
     }
 
     function renderSummaryMode(ch, container) {
@@ -1560,6 +2654,18 @@
       footer.className = "ict-summary-footer";
       footer.innerHTML =
         '<div><strong>সারসংক্ষেপ পড়া শেষ?</strong><div style="font-size:13.5px;color:var(--text-secondary);">এবার ৩০টি MCQ বা ২০টি জ্ঞানমূলক অনুশীলন করে পয়েন্ট জিতে নাও!</div></div>';
+      var goGame = document.createElement("button");
+      goGame.type = "button";
+      goGame.className = "ict-btn ict-btn-success";
+      goGame.textContent = "🎮 গল্পের গেম খেলো";
+      goGame.addEventListener("click", function () {
+        state.activeMode = "game";
+        updateModeTabs();
+        renderChapterBody();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      footer.appendChild(goGame);
+
       var goMcq = document.createElement("button");
       goMcq.type = "button";
       goMcq.className = "ict-btn ict-btn-primary";
@@ -2008,6 +3114,10 @@
         delete state.gyanOpen[ch.id + "_gyan_" + j];
         delete state.gyanSelf[ch.id + "_gyan_" + j];
       }
+      if (ICT_GAMES[ch.id]) {
+        ICT_GAMES[ch.id].steps.forEach(function (s) { delete state.gameStepUI[s.id]; });
+      }
+      state.gameProgress[ch.id] = { currentStep: 0, completedSteps: [], finished: false };
       saveState();
       renderChapterBody();
     });
